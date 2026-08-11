@@ -31,12 +31,64 @@ $("#close-lightbox")?.addEventListener("click",closeLightbox);
 lightbox?.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();closeLightbox()}});
 
-const form=$("#volunteer-form"),status=$("#form-status");
-form?.addEventListener("submit",e=>{
-e.preventDefault();status.className="status";
-if(!form.checkValidity()){status.textContent="Please complete all required fields.";status.classList.add("error");form.reportValidity();return}
-status.textContent="Your application has been validated. Connect this form to a backend such as Formspree before collecting submissions.";status.classList.add("success");form.reset();
-});
+const volunteerForm = document.getElementById("volunteer-form");
+const formStatus = document.getElementById("form-status");
+
+if (volunteerForm) {
+  volunteerForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const submitButton = volunteerForm.querySelector(
+      'button[type="submit"]'
+    );
+
+    const originalText = submitButton.textContent;
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    formStatus.textContent = "";
+    formStatus.classList.remove("error", "success");
+
+    try {
+      const response = await fetch(volunteerForm.action, {
+        method: "POST",
+        body: new FormData(volunteerForm),
+        headers: {
+          Accept: "application/json"
+        }
+      });
+
+      if (response.ok) {
+        volunteerForm.reset();
+
+        formStatus.textContent =
+          "Thank you! Your volunteer application has been submitted successfully.";
+
+        formStatus.classList.add("success");
+
+        submitButton.textContent = "Application Submitted ✓";
+
+        setTimeout(() => {
+          submitButton.disabled = false;
+          submitButton.textContent = originalText;
+        }, 4000);
+
+      } else {
+        throw new Error("Submission failed");
+      }
+
+    } catch (error) {
+
+      formStatus.textContent =
+        "Sorry, your application could not be submitted. Please try again.";
+
+      formStatus.classList.add("error");
+
+      submitButton.disabled = false;
+      submitButton.textContent = "Try Again";
+    }
+  });
+}
 const news=$("#newsletter-form"),newsStatus=$("#newsletter-status");
 news?.addEventListener("submit",e=>{
 e.preventDefault();newsStatus.className="status";
