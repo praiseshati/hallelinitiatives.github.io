@@ -1,23 +1,19 @@
 # Hallel Initiatives Website
 
-Professional responsive static website for Hallel Initiatives, ready for GitHub Pages.
+Professional responsive GitHub Pages site for Hallel Initiatives.
 
-## Files
-- `index.html` - website structure and content
-- `style.css` - responsive design and brand styling
-- `script.js` - navigation, animations, counters, gallery lightbox, and Formspree forms
-- `logo.png` - Hallel Initiatives logo
-- `images/` - replace the six placeholder files with real JPG photos
+## Upload
+Keep this structure:
+- index.html
+- style.css
+- script.js
+- logo.png
+- assets/images/
+
+Add gallery1.jpg through gallery6.jpg to assets/images.
 
 ## GitHub Pages
-Create a public repository named `YOURUSERNAME.github.io`, upload the project contents, then go to Settings > Pages > Deploy from a branch > `main` > `/ (root)`.
+Repository Settings → Pages → Deploy from branch → main → / (root).
 
-## Formspree
-Volunteer and newsletter forms use `https://formspree.io/f/xrpzpdvj`. Make sure the endpoint is active and verified.
-
-## Customize before launch
-1. Replace `#` on the Donate button with your real Paystack, Flutterwave, bank transfer, or donation URL.
-2. Replace Facebook/LinkedIn placeholders with official Hallel Initiatives pages.
-3. Replace `images/gallery1.jpg` through `gallery6.jpg` with real photographs.
-4. Replace sample impact statistics with verified figures.
-5. If you use a different GitHub Pages URL, update the canonical URL and `_next` value in `index.html`.
+## Before launch
+Replace placeholder impact figures, testimonials and partner names with verified information. Connect the volunteer/newsletter forms to a form service. Replace the donation email link with the organisation's actual donation destination when available.
